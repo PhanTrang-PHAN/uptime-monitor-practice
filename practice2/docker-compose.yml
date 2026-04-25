@@ -1,0 +1,33 @@
+services:
+  api:
+    build: ./api
+    ports:
+      - "8000:8000"
+    environment:
+      DB_HOST: db
+      DB_NAME: uptime
+      DB_USER: postgres
+      DB_PASS: postgres
+    depends_on:
+      - db
+
+  worker:
+    build: ./worker
+    environment:
+      DB_HOST: db
+      DB_NAME: uptime
+      DB_USER: postgres
+      DB_PASS: postgres
+    depends_on:
+      - db
+
+  db:
+    image: postgres:14
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: uptime
+    volumes:
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql
+    ports:
+      - "5432:5432"
