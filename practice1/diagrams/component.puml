@@ -1,0 +1,17 @@
+@startuml
+!include practice1/libs/C4_Component.puml
+
+' Container: API Gateway
+Container(api, "API шлюз", "FastAPI", "Обработка запросов пользователей")
+
+' Các thành phần bên trong API Gateway
+Component(register, "Эндпоинт регистрации URL", "FastAPI route", "POST /register")
+Component(metrics, "Эндпоинт метрик", "FastAPI route", "GET /metrics")
+Component(controller, "Контроллер", "Бизнес-логика", "Координация между БД и Worker")
+Component(repo, "Репозиторий", "PostgreSQL адаптер", "CRUD операций над данными")
+
+' Quan hệ giữa các component
+Rel(register, controller, "Передача запроса на регистрацию")
+Rel(controller, repo, "Сохранение URL в БД")
+Rel(metrics, repo, "Чтение результатов из БД")
+@enduml

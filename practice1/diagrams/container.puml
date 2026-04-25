@@ -1,0 +1,23 @@
+@startuml
+!include practice1/libs/C4_Container.puml
+
+' Hệ thống chính: Uptime Monitor
+System_Boundary(system, "Мониторинг доступности") {
+    ' Container: API Gateway
+    Container(api, "API шлюз", "FastAPI", "Приём запросов, сохранение в БД")
+    ' Container: Worker
+    Container(worker, "Рабочий процесс", "Python script", "Периодический пинг сайтов")
+    ' Container: CSDL
+    ContainerDb(db, "База данных", "PostgreSQL", "Хранение URL и результатов проверки")
+}
+
+' Quan hệ giữa các container
+Rel(api, db, "CRUD операций над URL и результатами")
+Rel(worker, db, "Чтение URL, запись результатов")
+Rel(worker, api, "Отправка статуса через API")
+Rel(api, worker, "Назначение задач проверки")
+
+' Hệ thống ngoài: Telegram
+System_Ext(telegram, "Телеграм", "Уведомления")
+Rel(worker, telegram, "Отправка уведомлений при сбое сайта")
+@enduml

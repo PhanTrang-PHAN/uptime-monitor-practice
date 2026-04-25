@@ -1,0 +1,24 @@
+@startuml
+!include practice1/libs/C4_Context.puml
+
+' Người dùng: quản trị viên hệ thống
+Person(admin, "Администратор", "Системный администратор")
+
+' Người dùng: chủ website
+Person(owner, "Владелец сайта", "Владелец веб-сайта")
+
+' Hệ thống chính: Uptime Monitor
+System(system, "Мониторинг доступности", "Проверка доступности")
+
+' Quan hệ: admin đăng ký URL
+Rel(admin, system, "Регистрация URL для мониторинга")
+
+' Quan hệ: chủ website nhận cảnh báo
+Rel(owner, system, "Получение уведомлений при сбоях")
+
+' Hệ thống ngoài: Telegram
+System_Ext(telegram, "Телеграм", "Сервис уведомлений")
+
+' Quan hệ: hệ thống gửi cảnh báo qua Telegram
+Rel(system, telegram, "Отправка уведомлений")
+@enduml
